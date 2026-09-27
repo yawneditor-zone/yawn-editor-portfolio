@@ -2,33 +2,33 @@ import { Client } from "@/types/videos";
 
 export const clientsData: Client[] = [
   {
-    id: "stack-learner",
-    name: "Stack Learner",
-    logo: "/companies/sl-logo.png",
+    id: "andrew-welk-golf",
+    name: "Andrew Welk Golf",
+    logo: "/companies/Andrew Welk Golf.jpg",
   },
   {
     id: "edu-bridge-academy",
-    name: "Edu Bridge Academy",
-    logo: "/companies/edu-bridge-academy.jpg",
+    name: "Austin Schneider",
+    logo: "/companies/Austin Schneider.jpg",
   },
   {
     id: "eco-revolution",
-    name: "EcoRevolution",
-    logo: "/companies/eco-revolution.jpg",
+    name: "Jordan Smethurst",
+    logo: "/companies/Jordan Smethurst.jpg",
   },
   {
     id: "growthleo",
-    name: "GrowthLeo LLC",
-    logo: "/companies/growthleo.png",
+    name: "Russell Canouse",
+    logo: "/companies/Russell Canouse.jpg",
   },
   {
     id: "impel-it",
-    name: "Impel IT",
-    logo: "/companies/impel-it.png",
+    name: "Alex Shaw",
+    logo: "/companies/Alex Shaw.jpg",
   },
   {
     id: "ecofarming",
-    name: "Eco Farming",
-    logo: "/companies/Ecofarming.png",
+    name: "Gustav Bernth",
+    logo: "/companies/Gustav Bernth.jpg",
   },
 ];

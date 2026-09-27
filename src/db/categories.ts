@@ -1,9 +1,8 @@
 export const categories = [
   "All",
   "Talking Head",
-  "Shorts",
   "VSL & ADS",
-  "Documentary",
+  "Storytelling",
   "Motion Graphics",
   "Golf",
   "Explainer",

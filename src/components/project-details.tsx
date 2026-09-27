@@ -62,6 +62,11 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
             return `https://img.youtube.com/vi/${project.cover_image}/maxresdefault.jpg`;
         }
         
+        // Nếu là ID Google Drive (thường không chứa dấu / hoặc http)
+        if (isDrive && !project.cover_image.includes("/") && !project.cover_image.includes("http")) {
+            return `https://drive.google.com/thumbnail?id=${project.cover_image}&sz=w1000`;
+        }
+
         // Trả về ảnh an toàn
         return getSafeImageUrl(project.cover_image);
     };

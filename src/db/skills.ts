@@ -76,18 +76,6 @@ export const specializations = [
       "Expert in creating content optimized for Instagram, TikTok, and other platforms",
   },
   {
-    title: "Corporate Videos",
-    skills: [
-      "Professional Presentation",
-      "Brand Consistency",
-      "Clean Aesthetics",
-      "Message Clarity",
-    ],
-    icon: "🏢",
-    description:
-      "Creating polished corporate content that communicates effectively",
-  },
-  {
     title: "Educational Content",
     skills: [
       "Screen Recording",
@@ -103,7 +91,6 @@ export const specializations = [
     title: "Motion Graphics",
     skills: [
       "2D Animation",
-      "Logo Animation",
       "Lower Thirds",
       "Kinetic Typography",
     ],
@@ -126,9 +113,9 @@ export const specializations = [
 
 export const achievements = [
   {
-    title: "50+ Projects Completed",
+    title: "99+ Projects Completed",
     description:
-      "Successfully delivered over 100 video projects across various industries",
+      "Successfully delivered over 1000 video projects across various industries",
     icon: Award,
     color: "text-yellow-400",
   },

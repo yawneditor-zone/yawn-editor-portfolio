@@ -26,6 +26,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     
     const finalEmbedUrl = ytEmbedUrl || driveEmbedUrl;
     const isYouTube = !!ytEmbedUrl;
+    const isDrive = !!driveEmbedUrl;
 
     // Bộ lọc an toàn cho ảnh
     const getSafeImageUrl = (url: string | undefined | null) => {
@@ -40,6 +41,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         if (!project.cover_image) return "/placeholder.svg";
         if (isYouTube && !project.cover_image.includes("/") && !project.cover_image.includes("http")) {
             return `https://img.youtube.com/vi/${project.cover_image}/maxresdefault.jpg`;
+        }
+        // Nếu là ID Google Drive (thường không chứa dấu / hoặc http)
+        if (isDrive && !project.cover_image.includes("/") && !project.cover_image.includes("http")) {
+            return `https://drive.google.com/thumbnail?id=${project.cover_image}&sz=w1000`;
         }
         return getSafeImageUrl(project.cover_image);
     };
