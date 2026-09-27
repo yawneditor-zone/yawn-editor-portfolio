@@ -12,7 +12,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
 
-[**🌐 Live Website**](https://www.itsyawn.me)
+[**🌐 Live Website**](https://itsyawn.vercel.app/)
 
 </div>
 
@@ -79,7 +79,7 @@ pnpm start
 3.  Add environment variables in Vercel dashboard:
     ```env
     RESEND_API_KEY=your_production_resend_key
-    NEXT_PUBLIC_SITE_URL=https://www.itsyawn.me
+    NEXT_PUBLIC_SITE_URL=https://itsyawn.vercel.app/
     ```
 4.  Deploy automatically.
 
