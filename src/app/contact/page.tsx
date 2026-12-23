@@ -1,55 +1,104 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { m } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import GlassmorphismCard from "@/components/glassmorphism-card";
 import { Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
-import { toast } from "sonner"
+import { toast } from "sonner";
+
+const CONTACT_EMAIL = "yawneditor@gmail.com";
+const WHATSAPP_NUMBER = "84396934105"; // Không để dấu + để link wa.me hoạt động ổn định
+
+type FormValues = {
+  name: string;
+  email: string;
+  projectType: string;
+  timeline: string;
+  message: string;
+};
 
 export default function ContactPage() {
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isSending, setIsSending] = useState(false);
 
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+  const getValidatedValues = (): FormValues | null => {
+    if (!formRef.current) return null;
 
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const message = formData.get("message") as string;
-    const projectType = formData.get("project-type") as string;
-    const timeline = formData.get("timeline") as string;
+    const formData = new FormData(formRef.current);
+    const name = (formData.get("name") as string)?.trim() || "";
+    const email = (formData.get("email") as string)?.trim() || "";
+    const projectType = (formData.get("project-type") as string) || "Not specified";
+    const timeline = (formData.get("timeline") as string)?.trim() || "Not specified";
+    const message = (formData.get("message") as string)?.trim() || "";
+
+    if (!name) {
+      toast("Please enter your name.");
+      return null;
+    }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (!emailRegex.test(email)) {
-      toast("Please enter a valid email address.")
-      return;
+      toast("Please enter a valid email address.");
+      return null;
     }
 
     if (!message || message.length < 30) {
       toast("Message should be at least 30 characters long.");
-      return;
+      return null;
     }
 
-    const res = await fetch("/api/send-email", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ name, email, message, projectType, timeline }),
-    });
+    return { name, email, projectType, timeline, message };
+  };
 
-    const result = await res.json();
-    console.log("API result:", result);
+  const formatMessageBody = (data: FormValues) => {
+    return [
+      `Hi, I'd like to discuss a video editing project.`,
+      ``,
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Project Type: ${data.projectType}`,
+      `Timeline: ${data.timeline}`,
+      ``,
+      `Project Details:`,
+      data.message,
+    ].join("\n");
+  };
 
-    if (res.ok) {
-      toast("Message sent successfully!");
-      form.reset();
-    } else {
-      toast(result.message || "Something went wrong."); //result.error 
+  // Gửi qua Email (mở app mail mặc định)
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = getValidatedValues();
+    if (!data) return;
+
+    setIsSending(true);
+    try {
+      const subject = encodeURIComponent(
+        `New Project Inquiry from ${data.name} (${data.projectType})`
+      );
+      const body = encodeURIComponent(formatMessageBody(data));
+
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      toast("Opening your email app with the message ready to send!");
+      formRef.current?.reset();
+    } finally {
+      setIsSending(false);
     }
+  };
+
+  // Gửi qua WhatsApp
+  const handleSendWhatsApp = () => {
+    const data = getValidatedValues();
+    if (!data) return;
+
+    const text = encodeURIComponent(formatMessageBody(data));
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+    toast("Opening WhatsApp with your project details!");
+    formRef.current?.reset();
   };
 
   return (
@@ -96,10 +145,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-gray-400 text-sm">Email</p>
                     <a
-                      href="mailto:yawneditor@gmail.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="text-white hover:text-blue-400 transition-colors"
                     >
-                      yawneditor@gmail.com
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -111,7 +160,7 @@ export default function ContactPage() {
                   <div>
                     <p className="text-gray-400 text-sm">WhatsApp</p>
                     <a
-                      href="https://wa.me/+84396934105"
+                      href={`https://wa.me/${WHATSAPP_NUMBER}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-white hover:text-green-400 transition-colors"
@@ -193,7 +242,7 @@ export default function ContactPage() {
               <h3 className="text-2xl font-semibold mb-6 text-white">
                 Send Message
               </h3>
-              <form className="space-y-6" onSubmit={handleSubmit}>
+              <form ref={formRef} className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -241,14 +290,30 @@ export default function ContactPage() {
                     name="project-type"
                     className="w-full bg-white/[0.03] border border-white/10 text-white rounded-xl px-4 py-3 h-12 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/50 transition-all custom-select"
                   >
-                    <option value="" className="bg-gray-900 text-gray-400">Select project type</option>
-                    <option value="youtube" className="bg-gray-900">YouTube Video</option>
-                    <option value="social-media" className="bg-gray-900">Social Media Content</option>
-                    <option value="promo" className="bg-gray-900">Promotional Video</option>
-                    <option value="tutorial" className="bg-gray-900">Tutorial/Course</option>
-                    <option value="documentary" className="bg-gray-900">Documentary</option>
-                    <option value="animation" className="bg-gray-900">Logo Animation</option>
-                    <option value="other" className="bg-gray-900">Other</option>
+                    <option value="" className="bg-gray-900 text-gray-400">
+                      Select project type
+                    </option>
+                    <option value="YouTube Video" className="bg-gray-900">
+                      YouTube Video
+                    </option>
+                    <option value="Social Media Content" className="bg-gray-900">
+                      Social Media Content
+                    </option>
+                    <option value="Promotional Video" className="bg-gray-900">
+                      Promotional Video
+                    </option>
+                    <option value="Tutorial/Course" className="bg-gray-900">
+                      Tutorial/Course
+                    </option>
+                    <option value="Documentary" className="bg-gray-900">
+                      Documentary
+                    </option>
+                    <option value="Logo Animation" className="bg-gray-900">
+                      Logo Animation
+                    </option>
+                    <option value="Other" className="bg-gray-900">
+                      Other
+                    </option>
                   </select>
                 </div>
 
@@ -285,21 +350,34 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-white text-black hover:bg-gray-200 rounded-full h-14 text-base font-semibold shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transition-all hover:scale-105 cursor-pointer mt-4"
-                >
-                  <Send className="mr-2" size={18} />
-                  Send Message
-                </Button>
+                <div className="grid sm:grid-cols-2 gap-3 pt-2">
+                  <Button
+                    type="submit"
+                    disabled={isSending}
+                    size="lg"
+                    className="w-full bg-white text-black hover:bg-gray-200 rounded-full h-14 text-base font-semibold shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <Send className="mr-2" size={18} />
+                    Send via Email
+                  </Button>
+
+                  <Button
+                    type="button"
+                    onClick={handleSendWhatsApp}
+                    size="lg"
+                    className="w-full bg-green-600 text-white hover:bg-green-500 rounded-full h-14 text-base font-semibold shadow-[0_0_30px_rgba(22,163,74,0.25)] hover:shadow-[0_0_40px_rgba(22,163,74,0.4)] transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <MessageCircle className="mr-2" size={18} />
+                    Send via WhatsApp
+                  </Button>
+                </div>
               </form>
 
               <div className="mt-6 pt-6 border-t border-gray-700">
                 <p className="text-gray-400 text-sm text-center">
                   Prefer to chat directly? Reach out on{" "}
                   <a
-                    href="https://wa.me/+84396934105"
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-green-400 hover:text-green-300"
@@ -314,7 +392,7 @@ export default function ContactPage() {
         </div>
 
         {/* FAQ Section */}
-        {/* <m.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
@@ -331,7 +409,7 @@ export default function ContactPage() {
                     How long does a typical project take?
                   </h4>
                   <p className="text-gray-400 text-sm">
-                    Most projects are completed within 3-7 days, depending on
+                    Most projects are completed within 2-4 days, depending on
                     complexity and length. Rush orders can be accommodated.
                   </p>
                 </div>
@@ -386,7 +464,7 @@ export default function ContactPage() {
               </div>
             </div>
           </GlassmorphismCard>
-        </m.div> */}
+        </m.div>
       </div>
     </div>
   );

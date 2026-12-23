@@ -3,7 +3,5 @@ export const categories = [
   "Talking Head",
   "VSL & ADS",
   "Storytelling",
-  "Motion Graphics",
   "Golf",
-  "Explainer",
 ];

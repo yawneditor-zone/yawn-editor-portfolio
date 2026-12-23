@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Lower Thirds",
     "Audio Sync",
   ],
-  authors: [{ name: "Yawn Editor [Thuy D.]", url: "https://www.itsyawn.me" }],
+  authors: [{ name: "Yawn Editor [Thuy D.]", url: "https://itsyawn.vercel.app/" }],
   creator: "Yawn Editor [Thuy D.]",
   publisher: "Yawn Editor [Thuy D.]",
   robots: {
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.itsyawn.me",
+    url: "https://itsyawn.vercel.app/",
     title: "Yawn Editor [Thuy D.] – Video Editor & Motion Graphics Designer",
     description:
       "Passionate Video Editor and Motion Graphics Designer delivering clean, cinematic edits and dynamic visual storytelling using DaVinci Resolve, Premiere Pro, and After Effects.",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     google: "your-google-verification-code",
   },
   alternates: {
-    canonical: "https://www.itsyawn.me",
+    canonical: "https://itsyawn.vercel.app/",
   },
   category: "Video Editing",
 };
@@ -107,10 +107,10 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Yawn Editor [Thuy D.]",
-              url: "https://www.itsyawn.me",
+              url: "https://itsyawn.vercel.app/",
               image: "/yawneditor.jpg",
               sameAs: [
-                "https://www.itsyawn.me",
+                "https://itsyawn.vercel.app/",
                 "https://linkedin.com/in/yawneditor", // update if available
                 "https://youtube.com/@yawn.editor", // update if available
                 "https://twitter.com/YawnEditor", // update if available

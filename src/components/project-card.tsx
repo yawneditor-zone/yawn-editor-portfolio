@@ -77,13 +77,20 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         e?.preventDefault();
         setIsPlaying(false);
     };
+    const isShort = project.category.some((c) => c.toLowerCase() === "shorts");
 
     return (
         <div ref={cardRef} className="h-full">
             <GlassmorphismCard className="h-full group hover:shadow-2xl hover:shadow-blue-900/10 transition-shadow duration-500 flex flex-col">
                 <div className="flex flex-col h-full p-5">
                     {/* Media Area */}
-                    <div className="relative overflow-hidden rounded-2xl aspect-video mb-5 shadow-lg bg-black isolate">
+                    <div
+                        className={`relative overflow-hidden rounded-2xl mb-5 shadow-lg bg-black isolate ${
+                            isShort
+                            ? "aspect-[9/16] w-full max-w-[360px] mx-auto"
+                            : "aspect-video"
+                        }`}
+                    >
                         <AnimatePresence mode="wait">
                             {isPlaying && finalEmbedUrl ? (
                                 <m.div
@@ -182,7 +189,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                         </p>
 
                         {/* Actions & Metadata */}
-                        <div className="mt-auto pt-5 border-t border-white/5 flex items-center justify-between">
+                        {/* <div className="mt-auto pt-5 border-t border-white/5 flex items-center justify-between">
                             <div className="flex items-center space-x-3">
                                 <div className="w-8 h-8 rounded-full overflow-hidden border border-white/10 bg-white/5 p-1">
                                     <Image
@@ -210,7 +217,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                                     </Button>
                                 </Link>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </GlassmorphismCard>

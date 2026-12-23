@@ -83,7 +83,7 @@ export const EmailTemplate = ({
             system.
           </Text>
           <Text style={footerLink}>
-            <a href="https://www.itsyawn.me" style={footerLinkStyle}>
+            <a href="https://itsyawn.vercel.app/" style={footerLinkStyle}>
               Visit Your Portfolio
             </a>
           </Text>
